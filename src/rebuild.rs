@@ -1,6 +1,6 @@
 //! Offline reconstruction from the immutable HTML backup.
 //!
-//! Run from the repository root, with Pandoc 3.13 available on PATH:
+//! Run from the repo root, with a Pandoc installation that supports `pandoc lua` on PATH:
 //!
 //! ```text
 //! cargo run --locked --bin rebuild -- target/rebuilt
@@ -26,12 +26,12 @@
 //! check every stored value by ID/column, not SQLite byte layout or file hashes.
 //! The original backup (first saved in 8c92d96246ff) has SHA-256
 //! `ce85ce9e105c5a38a87f79d502ea029f5380a3e5df278b9d208d5c08f3e0e496`.
-//! Pandoc's version is recorded in each audit; 3.13 reproduces the reference corpus.
+//! Each audit records the installed Pandoc version.
 //!
 //! Both outputs are vacuumed before success is reported. Repeated builds produce
 //! identical SQLite bytes for the same input, corrections, code, and toolchain.
-//! Use `--locked` to keep the bundled SQLite version fixed; Pandoc 3.13 is checked
-//! at startup. Dependency/toolchain upgrades require rechecking reproducibility.
+//! Use `--locked` to keep the bundled SQLite version fixed. After upgrading Pandoc,
+//! use the compare commands above to check for changes in conversion.
 //! This guarantee covers the SQLite files, not path-dependent audit text.
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -173,11 +173,6 @@ pub fn rebuild(backup: &Path, destination: &Path) -> Result<()> {
     let version = Command::new("pandoc").arg("--version").output()?;
     ensure!(version.status.success(), "pandoc --version failed");
     let version = String::from_utf8(version.stdout)?;
-    ensure!(
-        version.lines().next() == Some("pandoc 3.13"),
-        "reproducible rebuilding requires Pandoc 3.13; found {}",
-        version.lines().next().unwrap_or("unknown version")
-    );
     // create_dir deliberately rejects an existing destination, even an empty one.
     std::fs::create_dir(destination).context("output directory must not already exist")?;
     let mut audit = std::fs::File::create(destination.join("audit.txt"))?;

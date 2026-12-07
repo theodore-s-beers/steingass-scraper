@@ -24,6 +24,20 @@ pub const HTML: &[Correction] = &[
         reason: "Repair misplaced headword/italic boundaries; commits 5c1d22c2d4a5 and a5bc7c0e164b.",
     },
     Correction {
+        id: 4731,
+        field: "raw_html",
+        before: "<div>&nbsp;&nbsp;\n\t\t\t<lang>A</lang> <hw><pa>امتلاه</pa> <i>imtilāʻ</i> (v.n. 8 of <pa>ملاء</pa>)</hw> , Being filled; fullness, repletion, surfeit; indigestion. \n\t\t\t</div>",
+        after: "<div>&nbsp;&nbsp;\n\t\t\t<lang>A</lang> <hw><pa>امتلاء</pa> <i>imtilāʼ</i> (v.n. 8 of <pa>ملاء</pa>)</hw> , Being filled; fullness, repletion, surfeit; indigestion. \n\t\t\t</div>",
+        reason: "Restore final hamza in the headword and its transliteration; https://github.com/theodore-s-beers/steingass-scraper/issues/6",
+    },
+    Correction {
+        id: 4930,
+        field: "raw_html",
+        before: "<div>&nbsp;&nbsp;\n\t\t\t<lang>A</lang> <hw><pa>انابة</pa> <i>inābat</i> (v.n. 4 of <pa>نرب</pa>)</hw> , Returning to God, to the true faith, conversion in religious matters; penitence, repentance. \n\t\t\t</div>",
+        after: "<div>&nbsp;&nbsp;\n\t\t\t<lang>A</lang> <hw><pa>انابة</pa> <i>inābat</i> (v.n. 4 of <pa>نوب</pa>)</hw> , Returning to God, to the true faith, conversion in religious matters; penitence, repentance. \n\t\t\t</div>",
+        reason: "Correct the middle letter of the root from ra to waw; https://github.com/theodore-s-beers/steingass-scraper/issues/5",
+    },
+    Correction {
         id: 5267,
         field: "raw_html",
         before: "<div>&nbsp;&nbsp;\n\t\t\t<hw><pa>اندروصاخس</pa> <i>andarūmāchus</i></hw> (G. <at>)*andro/maxos</at>), Andromachus. \n\t\t\t</div>",
